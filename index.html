@@ -1,0 +1,88 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Снежная пластинка • 2027</title>
+<style>
+@font-face{font-family:M;src:url(Manrope_700Bold.ttf.woff)}@font-face{font-family:P;src:url(PlayfairDisplay_400Regular_Italic.ttf.woff)}
+*{box-sizing:border-box}body{--paper:#f8f3e8;--red:#cf3021;--ink:#191817;margin:0;background:var(--paper);color:var(--ink);font:17px M,Arial,sans-serif}
+main{width:91%;margin:auto;min-height:100dvh;display:flex;flex-direction:column}header,footer,.row,button,.brand,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:2px solid;padding:2.5vh 0}.brand{font:26px P;letter-spacing:-1px}.brand svg{color:var(--red);width:38px;height:38px}button,a,input{font:inherit;color:inherit}button{background:none;border:none;cursor:pointer;padding:10px 0;justify-content:center;min-height:45px}button:hover,a:hover{color:var(--red)}button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+article{flex:1;display:grid;grid-template-columns:42% 58%;align-items:center;padding:4vh 0}#tag,.meta{font: bold 14px monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}h1,h2,p{margin:0}h1{font:normal min(5.5vw,9vh)/1.01 M;letter-spacing:-.065em;margin:4vh 0;text-wrap:balance}em{font:1.04em/1 P;letter-spacing:-.05em;color:var(--red)}#note{max-width:90%;font-size:clamp(16px,1.5vw,24px);text-wrap:balance}
+#stage{position:relative;display:grid;place-items:center;min-width:0;isolation:isolate}.sleeve{width:min(39vw,61vh);aspect-ratio:1;position:relative;transform:translateX(-16%);box-shadow:0 12px 24px #25120824}.cover{position:absolute;inset:0;background-size:202% 202%;background-repeat:no-repeat;box-shadow:3px 0 8px #0005}.disc{position:absolute;inset:1%;border-radius:50%;background:radial-gradient(circle,#fff 0 1%,#161515 1.1% 1.7%,var(--red) 1.8% 15%,#f8ae99 15.1% 15.4%,var(--red) 15.6% 22%,#111 22.1% 25%,transparent 25.2%),repeating-radial-gradient(circle,#09090950 0 1px,#fff1 1.3px 1.6px,transparent 2px 3px),conic-gradient(#111,#353331 12%,#111 19%,#111 35%,#555 43%,#111 51%,#333 62%,#111 69%,#111 86%,#555 94%,#111);box-shadow:0 5px 9px #0004}
+.sleeve .disc{left:36%;right:-34%}.solo{width:min(36vw,55vh);aspect-ratio:1;position:relative}.solo b{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);color:white;font:3.5vh P}.spin{animation:rotate 5s linear infinite}@keyframes rotate{to{transform:rotate(360deg)}}
+.card{background:#f6c6bd;width:95%;min-height:46vh;display:grid;place-items:center;padding:7%;font-size:clamp(21px,2.4vw,47px);line-height:1.28;letter-spacing:-.035em;text-wrap:balance;position:relative}.card:before,.card:after{content:'✳';position:absolute;left:4%;top:4%;color:var(--red)}.card:after{left:auto;top:auto;bottom:4%;right:4%}.emoji{font-size:6.3vw;padding:2%}
+footer{padding:3vh 0;border-top:1px solid}.primary{background:var(--ink);color:white;border-radius:40px;padding:17px 30px;gap:25px}.primary:hover{color:white;background:var(--red)}#timer{font-variant-numeric:tabular-nums}#hint{color:var(--red);text-decoration:underline;text-underline-offset:5px;margin-top:12px}
+dialog{background:var(--paper);color:inherit;border:0;padding:28px;width:min(94%,610px);max-height:88dvh}dialog::backdrop{background:#17141199}dialog p{margin:18px 0;font:17px/1.45 Arial}dialog>button,.track{width:100%;border-top:1px solid #aaa;justify-content:space-between;text-align:left;padding:14px 0}.track{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}.track strong{flex:1 1 200px}.track input{width:65px}.track a,small{color:var(--red)}#msg{position:fixed;bottom:15%;background:black;color:white;left:5%;padding:12px}#msg:empty{display:none}[hidden]{display:none}
+@media(max-aspect-ratio:1/1),(max-width:740px){article{display:flex;flex-direction:column;text-align:center;justify-content:space-evenly;gap:3vh;padding:3vh 0}h1{font-size:min(9vw,6vh);margin:1.6vh 0}#stage{width:100%}.sleeve{width:min(64vw,42vh)}.solo{width:min(67vw,40vh)}.solo b{font-size:2.6vh}.card{width:100%;min-height:32vh;padding:9%}.emoji{font-size:11vw;padding:3%}#note,#hint{margin:auto;max-width:100%}.brand{font-size:19px}#hint{margin-top:5px}body{font-size:15px}.primary{padding:14px 19px}header{padding:1.5vh 0}}
+@media(max-width:600px){.brand span{display:none}footer{flex-wrap:wrap;padding:1.6vh 0;gap:4px}footer .primary{order:-1;width:100%}#tag{font-size:12px}dialog{padding:18px}}
+article>*{min-width:0}h1{overflow-wrap:anywhere} .emoji{font-size:min(6vw,11vh);white-space:nowrap;letter-spacing:-.05em}
+@media(max-aspect-ratio:1/1),(max-width:740px){.emoji{font-size:10vw}.card:not(.emoji){font-size:clamp(19px,4vw,28px);padding:10% 8%}.card:before,.card:after{font-size:18px}}
+</style>
+<main><header><button onclick="menu()"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg>Раунды</button><div class="brand"><svg viewBox="-20 -20 40 40" stroke="currentColor" stroke-width="3"><path id="ray" d="M0 -19V19M-19 0H19"/><use href="#ray" transform="rotate(30)"/><use href="#ray" transform="rotate(60)"/></svg><span>Снежная пластинка</span></div><button onclick="music()"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg>Музыка</button></header>
+<article><div aria-live="polite"><div id="tag"></div><h1 id="heading"></h1><p id="note"></p><button id="hint" onclick="clue()">Подсказка</button></div><section id="stage"></section></article>
+<footer><button id="timer" onclick="toggle()"></button><button class="primary" id="action" onclick="act()"></button><button id="skip" onclick="reveal?menu():next()">Пропустить</button></footer></main>
+<dialog id="modal"></dialog><div id="msg" role="status"></div><audio id="audio" playsinline></audio><input type="file" id="file" accept="audio/*,.mp3,.m4a,.wav" hidden>
+<script>
+const rounds=[
+['Открытки','Угадай песню <em>по картинке</em>',[
+['Зима в сердце','Моя Мишель','a0','У героини свой прогноз погоды. Утеплить пальто не поможет.','В названии есть время года и орган, который можно разбить.'],
+['Зимний сон','Алсу','c2','В клипе снялись Елена Яковлева и Сергей Маковецкий.','Дебютный хит Алсу. Что может присниться в декабре?'],
+['Кабриолет','Любовь Успенская','c1','Героиня мечтает уехать подальше от городской суеты.','Любовь Успенская поёт о машине с открытым верхом.'],
+['Пачка сигарет','Кино','a1','Герой ищет повод не падать духом и находит его в кармане.','У Виктора Цоя запас на двадцать перекуров.'],
+['Серебро','Би-2','a2','Что общего у зеркала, старых ложек и украшений?','Группа Шуры и Лёвы. В спорте это второе место.'],
+['Знаешь ли ты','МакSим','a3','Песня о расставании стала гимном футбольных болельщиков.','Её поют на трибунах «Спартака». В названии вопрос из трёх слов.'],
+['На заре','Альянс','b0','Вспомните синтезаторы восьмидесятых и клавишника в белых очках.','Группа «Альянс» поёт о времени между ночью и утром.'],
+['Stayin’ Alive','Bee Gees','b1','Под эту песню Джон Траволта шагает по Бруклину в начале фильма «Лихорадка субботнего вечера».','Братья Гибб. Название по смыслу близко к «остаться в живых».'],
+['Toxic','Britney Spears','b2','В клипе певица успевает поработать стюардессой и проникнуть в лабораторию.','Бритни Спирс. Одно английское слово о ядовитом воздействии.'],
+['Танец маленьких лебедей','Пётр Чайковский · «Лебединое озеро»','b3','Здесь можно назвать балет. За точное название танца — дополнительный балл.','Четыре балерины держатся за руки. Вспомните птиц на озере.']
+]],
+['Эмодзи','Угадай песню <em>по эмодзи</em>',[
+['Владивосток 2000','Мумий Тролль','🚢 🌅 🌉 💵','Ищите порт на Дальнем Востоке и мост на российской купюре.','Группа «Мумий Тролль». Добавьте к городу номинал синей купюры.'],
+['Батарейка','Жуки','❤️ ❄️ 📻 🪫','Причина расставания звучит как диагноз электрика.','Группа «Жуки» поёт о том, что приходится менять в пульте.'],
+['Районы-кварталы','Звери','🏘️ 🏙️ 🚶 👋','Герой уходит эффектно. По дороге перечисляет части города.','Солиста зовут Рома. Название состоит из двух слов через дефис.'],
+['Плот','Юрий Лоза','🪵 🪢 🌊 🏝️','Транспорт собран вручную. Берег всё дальше.','Фамилия исполнителя связана с виноградом. На чём можно сплавиться по реке?'],
+['Нас не догонят','Тату','👭 🚛 ❄️ 🚨','Вспомните клип с грузовиком на заснеженной дороге.','Женский дуэт начала нулевых уверен в исходе погони.'],
+['Мой мармеладный','Катя Лель','💋 🧸 🍬 🧥','В нулевых это было ласковое обращение, а двадцать лет спустя под песню примеряли меховые шапки.','Катя Лель сравнивает любимого с желейной конфетой.'],
+['Венера-Юпитер','Ваня Дмитриенко','💘 🪐 🔭 ⚡','Одна из планет названа в честь богини любви, другая — в честь громовержца.','Ваня Дмитриенко. Вторая и пятая планеты от Солнца.'],
+['Матушка','Татьяна Куртукова','🌾 🌍 🌳 🤱','Вспомните белую берёзу и народный хит Татьяны Куртуковой.','Как ласково и по-старинному обращаются к маме?'],
+['Трава у дома','Земляне','🚀 🪟 💭 🏡 🌱','Космонавтам снится самый обычный земной пейзаж.','Группа «Земляне». Что зеленеет под окнами?'],
+['The Show Must Go On','Queen','🎭 💔 🎤 ➡️','Артисту тяжело, но зрители уже в зале.','Фредди Меркьюри. Что должно продолжаться, несмотря ни на что?']
+]],
+['Песни на казённом языке','Переведи <em>с казённого</em>',[
+['На Тихорецкую','Алла Пугачёва · «Ирония судьбы, или С лёгким паром!»','Поезд готов к отправлению. Пассажирке выдано одно место в купе. Второе, по её словам, уже занято одиночеством.','В новогоднем фильме Надя поёт под гитару.','В названии указан пункт назначения. Станция начинается на «Ти».'],
+['Бухгалтер','Комбинация','При выборе жениха прошу отдать предпочтение сотруднику, который начисляет зарплату. Размер его собственной зарплаты значения не имеет.','В названии — профессия жениха.','Группа «Комбинация». Этот человек сводит дебет с кредитом.'],
+['Песня о друге','Владимир Высоцкий','Для проверки дружбы взять товарища в горы. Если на склоне он не бросит вас в беде, проверку считать пройденной.','Эту проверку предложил герой фильма «Вертикаль».','Поёт Владимир Высоцкий. О ком эта песня?'],
+['Красиво','Валерий Меладзе','Гражданка покинула мужчину и разбила ему сердце. Пострадавший просит особо отметить, как эффектно она это сделала.','Герой восхищён даже тем, как с ним расстались.','Поёт Валерий Меладзе. Название отвечает на вопрос «Как?» и начинается на «К».'],
+['Ягода-малина','Валентина Легкоступова','После посещения сада гражданка неожиданно вернулась в детство. В качестве средства передвижения указана красная ягода.','Из неё варят варенье, которое едят с чаем при простуде.','Поёт Валентина Легкоступова. В названии два слова через дефис.'],
+['Позови меня тихо по имени','Любэ','Просьба к любимой при обращении ко мне снизить громкость голоса. Фамилию и отчество можно опустить.','Герой хочет услышать, как его зовут.','Поёт Николай Расторгуев. Первое слово — «Позови».'],
+['У природы нет плохой погоды','Алиса Фрейндлих · «Служебный роман»','Жалобы на дождь, снег и ветер отклонены. Комиссия признала любую погоду хорошей.','Песню исполняет начальница статистического учреждения.','Фильм «Служебный роман». Начните со слов «У природы».'],
+['Остров невезения','Андрей Миронов · «Бриллиантовая рука»','Жители острова жалуются, что рыба не ловится, а кокосы не растут. Причиной всех бед признан понедельник, в который они родились.','Песню исполняют на палубе теплохода.','Андрей Миронов в «Бриллиантовой руке». Как называется этот остров?'],
+['Не вешать нос, гардемарины!','Дмитрий Харатьян и Олег Анофриев · «Гардемарины, вперёд!»','Приказ по морской школе. Будущим офицерам запрещается унывать и опускать нос даже в самых трудных обстоятельствах.','Вспомните троих друзей из навигацкой школы.','К обращению «гардемарины» добавьте команду не падать духом.'],
+['Мне нравится, что вы больны не мной','Алла Пугачёва · «Ирония судьбы, или С лёгким паром!»','У двух граждан выявлены признаки влюблённости. Друг к другу они совершенно равнодушны. Заявительница особо отметила, что её это радует.','Влюблённость в этой песне сравнивают с болезнью. Стихи Марины Цветаевой.','Снова «Ирония судьбы». Начните с признания «Мне нравится».']
+]]];
+let r=0,i=0,reveal=false,left=15,tick,until,editing,notice,h=0
+const q=()=>rounds[r][2][i],pad=n=>String(n).padStart(2,'0')
+function cover(code){
+ const sheet={a:'side-a.webp',b:'side-b.webp',c:'covers.webp'}[code[0]]
+ const pos=['0 0','100% 0','0 100%','100% 100%'][Number(code[1])]
+ return '<div class="sleeve"><div class="disc"></div><div role="img" aria-label="Музыкальная открытка" class="cover" style="background-image:url('+sheet+');background-position:'+pos+'"></div></div>'
+}
+function warn(t){clearTimeout(notice);msg.textContent=t;notice=setTimeout(()=>msg.textContent='',3600)}
+function pause(){clearInterval(tick);tick=null;audio.pause();clock()}
+function clock(){timer.textContent=reveal?'↺  Повторить':(tick?'Ⅱ  ':left?'▷  ':'↺  ')+left+' с';}
+function toggle(){if(reveal)return start(r,i);if(tick)return pause();if(!left)left=15
+until=Date.now()+left*1000;tick=setInterval(()=>{left=Math.max(0,Math.ceil((until-Date.now())/1000));clock();if(!left)pause()},100);clock()}
+function start(a,b){pause();r=a;i=b;h=0;hint.onclick=clue;audio.onpause=audio.onplaying=null;left=15;reveal=played=false;skip.textContent='Пропустить';clock();tag.textContent=pad(r+1)+' / '+(r===2?'Казённый язык':rounds[r][0])+'  •  '+pad(i+1)+' из '+pad(rounds[r][2].length);heading.innerHTML=rounds[r][1];heading.style.fontSize='';note.textContent='';hint.hidden=false;hint.textContent='Подсказка'
+stage.innerHTML=r===0?cover(q()[2]):'<div class="card '+(r===1?'emoji':'')+'">'+q()[2]+'</div>'
+action.textContent='Показать ответ  →'}
+function clue(){if(h>=2)return;note.textContent=q()[3+h++];hint.textContent='Ещё подсказка';hint.hidden=h>=2}
+function act(){if(reveal)return next();pause();reveal=true;clock();hint.hidden=true;heading.textContent=q()[0];if(q()[0].length>17)heading.style.fontSize='clamp(27px,4vw,62px)';note.textContent=q()[1];skip.textContent='Раунды';action.textContent=(i+1<rounds[r][2].length?'Дальше':r===rounds.length-1?'Завершить':'Следующий раунд')+'  →'
+if(q().url){hint.hidden=false;hint.onclick=()=>{if(!audio.paused)return audio.pause();audio.src=q().url;audio.currentTime=q().offset||0;audio.play().catch(()=>warn('Не удалось открыть файл'))};hint.textContent='Послушать песню';audio.onplaying=()=>{if(reveal)hint.textContent='Остановить'};audio.onpause=()=>{if(reveal)hint.textContent='Послушать песню'}}}
+function next(){if(i+1<rounds[r][2].length)start(r,i+1);else if(r<rounds.length-1)start(r+1,0);else{popup('С Новым годом!');modal.insertAdjacentHTML('beforeend','<p>А какая песня напоминает вам Новый год из детства?</p><button onclick="modal.close();start(0,0)">Сыграть ещё раз ↻</button>')}}
+function popup(t){pause();modal.innerHTML='<div class="row"><h2>'+t+'</h2><button aria-label="Закрыть" onclick="modal.close()">✕</button></div>';modal.showModal();modal.scrollTop=0}
+function menu(){popup('Раунды');rounds.forEach(([n,_,qs],k)=>modal.insertAdjacentHTML('beforeend','<button onclick="modal.close();start('+k+',0)">'+pad(k+1)+'　'+n+'<small>'+qs.length+'</small></button>'))}
+function music(){popup('Музыка');modal.insertAdjacentHTML('beforeend','<p>Дальше видны ответы. Откройте список на телефоне ведущего, если гости смотрят на общий экран.</p><button onclick="tracks()">Показать список ведущего →</button>')}
+function tracks(){modal.innerHTML='<div class="row"><h2>Список ведущего</h2><button onclick="modal.close()">Готово</button></div><p>«Яндекс» открывает поиск. Включайте музыку вручную и запускайте таймер на экране игры. Чтобы включить песню после ответа, выберите свой файл и укажите секунду старта. Файлы остаются на устройстве до перезагрузки.</p>'
+;[...new Set([r,0,1,2])].forEach(k=>{modal.insertAdjacentHTML('beforeend','<p class="meta">'+rounds[k][0]+'</p>');rounds[k][2].forEach((v,j)=>{let title=v[0]+' — '+v[1];modal.insertAdjacentHTML('beforeend','<div class="track"><strong>'+(k===r&&i===j?'● ':'')+pad(j+1)+' '+title+'</strong><a target="_blank" rel="noopener noreferrer" href="https://music.yandex.ru/search?text='+encodeURIComponent(title.split(' · ')[0].replace(' — ',' '))+'">Яндекс ↗</a><button onclick="choose('+k+','+j+')">'+(v.url?'✓ Заменить':'+ Файл')+'</button>'+(v.url?'<label>Старт, с <input type="number" min="0" value="'+(v.offset||0)+'" onchange="rounds['+k+'][2]['+j+'].offset=Math.max(0,+this.value);this.value=rounds['+k+'][2]['+j+'].offset;if(r==='+k+'&&i==='+j+')start(r,i)"></label>':'')+(v.url?'<button onclick="removeTrack('+k+','+j+')">Убрать</button>':'')+'</div>')})})}
+function choose(k,j){editing=rounds[k][2][j];file.value='';file.click()}
+function refresh(v){let pos=modal.scrollTop;if(v===q())start(r,i);tracks();modal.scrollTop=pos}
+function removeTrack(k,j){let v=rounds[k][2][j];URL.revokeObjectURL(v.url);delete v.url;v.offset=0;refresh(v)}
+file.onchange=()=>{if(!file.files.length)return;let v=editing;if(v.url)URL.revokeObjectURL(v.url);v.offset=0;v.url=URL.createObjectURL(file.files[0]);refresh(v)}
+start(0,0)
+</script></html>
